@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lezioni — Archivio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="theme-color" content="#121212" />
+</head>
+<body class="dark">
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/logo.svg" alt="Logo" class="logo" />
+      <h1 id="courseTitle">Lezioni</h1>
+    </div>
+    <nav class="topnav">
+      <a class="btn ghost" href="index.html">Home</a>
+      <a class="btn ghost" href="admin.html">Area Admin</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero small">
+      <h2 id="subtitle">Caricamenti ordinati per <strong>data lezione</strong></h2>
+    </section>
+
+    <section id="list" class="list"></section>
+
+    <template id="itemTpl">
+      <article class="list-item">
+        <div class="meta">
+          <h3 class="title"></h3>
+          <p class="date"></p>
+        </div>
+        <div class="controls">
+          <audio controls preload="none"></audio>
+          <a class="btn" download>Scarica</a>
+        </div>
+      </article>
+    </template>
+
+  </main>
+
+  <footer class="footer">
+    <small>© <span id="year"></span> Archivio Lezioni LTBA & EIF</small>
+  </footer>
+
+  <script type="module" src="js/firebase.js"></script>
+  <script type="module" src="js/course.js"></script>
+</body>
+</html>

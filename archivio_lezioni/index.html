@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Archivio Lezioni LTBA & EIF</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="theme-color" content="#121212" />
+</head>
+<body class="dark">
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/logo.svg" alt="Logo" class="logo" />
+      <h1>Archivio Lezioni <span>LTBA & EIF</span></h1>
+    </div>
+    <nav class="topnav">
+      <a class="btn ghost" href="admin.html">Area Admin</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h2>Seleziona il corso</h2>
+      <p>Accedi alle registrazioni audio ordinate per <strong>data della lezione</strong>.</p>
+    </section>
+
+    <section class="grid-cards">
+      <a class="card" href="course.html?course=eif">
+        <div class="card-body">
+          <h3>Economia degli Intermediari Finanziari</h3>
+          <p>Lezioni e approfondimenti.</p>
+        </div>
+      </a>
+
+      <a class="card" href="course.html?course=ltba">
+        <div class="card-body">
+          <h3>Laboratorio di Tecnica Bancaria e Assicurativa</h3>
+          <p>Esercitazioni e laboratorio.</p>
+        </div>
+      </a>
+
+      <a class="card" href="course.html?course=ass">
+        <div class="card-body">
+          <h3>Modulo Aggiuntivo Assicurazione</h3>
+          <p>Materiali integrativi.</p>
+        </div>
+      </a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>© <span id="year"></span> Archivio Lezioni LTBA & EIF</small>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

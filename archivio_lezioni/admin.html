@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Area Admin — Archivio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="theme-color" content="#121212" />
+</head>
+<body class="dark">
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/logo.svg" alt="Logo" class="logo" />
+      <h1>Area Admin</h1>
+    </div>
+    <nav class="topnav">
+      <a class="btn ghost" href="index.html">Home</a>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <section class="auth-card" id="loginCard">
+      <h2>Accedi</h2>
+      <form id="loginForm" class="form">
+        <label>Email
+          <input type="email" id="email" required placeholder="tuo@email.it" />
+        </label>
+        <label>Password
+          <input type="password" id="password" required placeholder="••••••••" />
+        </label>
+        <button class="btn" type="submit">Login</button>
+        <p class="muted">Solo amministratore.</p>
+        <p class="error" id="loginError"></p>
+      </form>
+      <div class="muted" style="margin-top:12px;">
+        <p><strong>Opzione immediata:</strong> se non vuoi configurare Firebase ora, il sito include una modalità locale (meno sicura) che usa credenziali salvate nel file <code>config/admin.json</code>. Leggi README per i dettagli.</p>
+      </div>
+    </section>
+
+    <section class="auth-card hidden" id="uploadCard">
+      <div class="flex-row space-between">
+        <h2>Carica nuova lezione</h2>
+        <button id="logoutBtn" class="btn ghost">Logout</button>
+      </div>
+
+      <form id="uploadForm" class="form">
+        <label>Corso
+          <select id="course" required>
+            <option value="eif">Economia degli Intermediari Finanziari</option>
+            <option value="ltba">Laboratorio di Tecnica Bancaria e Assicurativa</option>
+            <option value="ass">Modulo Aggiuntivo Assicurazione</option>
+          </select>
+        </label>
+        <label>Titolo (facoltativo)
+          <input type="text" id="title" placeholder="Esempio: Lezione 3 — tassi d’interesse" />
+        </label>
+        <label>Data della lezione
+          <input type="date" id="recordingDate" required />
+        </label>
+        <label>File audio (mp3, m4a, wav)
+          <input type="file" id="file" accept="audio/*" required />
+        </label>
+        <button class="btn" type="submit">Carica</button>
+        <p class="error" id="uploadError"></p>
+        <p class="success" id="uploadSuccess"></p>
+      </form>
+
+      <div class="note muted">
+        <p><strong>Ordine:</strong> in pagina gli audio sono ordinati per <em>data della lezione</em> (anche se caricati in giorni diversi).</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <small>© <span id="year"></span> Archivio Lezioni LTBA & EIF</small>
+  </footer>
+
+  <script type="module" src="js/firebase.js"></script>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

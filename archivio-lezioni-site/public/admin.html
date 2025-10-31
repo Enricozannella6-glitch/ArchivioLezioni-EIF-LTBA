@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Area Admin — Archivio Lezioni</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo"><span class="dot"></span> Area Admin</div>
+      <a class="btn secondary" href="/">← Home</a>
+    </div>
+
+    <div class="card" id="loginCard">
+      <h3>Accesso amministratore</h3>
+      <form id="loginForm" class="form">
+        <div class="row">
+          <div>
+            <label>Email</label>
+            <input type="email" id="email" placeholder="Email admin" required>
+          </div>
+          <div>
+            <label>Password</label>
+            <input type="password" id="password" placeholder="Password" required>
+          </div>
+        </div>
+        <div style="display:flex; gap:12px; align-items:center;">
+          <button type="submit">Accedi</button>
+          <span id="loginMsg" style="color:#f66"></span>
+        </div>
+      </form>
+    </div>
+
+    <div class="card hidden" id="uploadCard">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3>Carica nuova lezione audio</h3>
+        <button id="logoutBtn" class="btn secondary">Esci</button>
+      </div>
+      <form id="uploadForm" class="form">
+        <div class="row">
+          <div>
+            <label>Corso</label>
+            <select id="course" required>
+              <option value="eif">EIF</option>
+              <option value="ltba">LTBA</option>
+              <option value="ass">Assicurazioni</option>
+            </select>
+          </div>
+          <div>
+            <label>Data lezione</label>
+            <input type="date" id="date" required>
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>Titolo</label>
+            <input type="text" id="title" placeholder="Titolo lezione" required>
+          </div>
+          <div>
+            <label>File audio</label>
+            <input type="file" id="audio" accept="audio/*" required>
+          </div>
+        </div>
+        <div style="display:flex; gap:12px; align-items:center;">
+          <button type="submit">Carica</button>
+          <span id="uploadMsg"></span>
+        </div>
+      </form>
+    </div>
+  </div>
+  <footer>© <span id="year"></span> Archivio Lezioni</footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    async function postJSON(url, data) {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(data)
+      });
+      const js = await res.json().catch(()=>({}));
+      if (!res.ok || js.ok === false) throw new Error(js.error || 'Errore');
+      return js;
+    }
+
+    async function postForm(url, formData) {
+      const res = await fetch(url, { method: 'POST', body: formData });
+      const js = await res.json().catch(()=>({}));
+      if (!res.ok || js.ok === false) throw new Error(js.error || 'Errore');
+      return js;
+    }
+
+    const loginCard = document.getElementById('loginCard');
+    const uploadCard = document.getElementById('uploadCard');
+    const loginForm = document.getElementById('loginForm');
+    const loginMsg = document.getElementById('loginMsg');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const uploadForm = document.getElementById('uploadForm');
+    const uploadMsg = document.getElementById('uploadMsg');
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      loginMsg.textContent='';
+      try {
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        await postJSON('/login', { email, password });
+        loginCard.classList.add('hidden');
+        uploadCard.classList.remove('hidden');
+      } catch (err) {
+        loginMsg.textContent = 'Accesso negato: ' + err.message;
+      }
+    });
+
+    logoutBtn.addEventListener('click', async () => {
+      try { await postJSON('/logout', {}); } catch (e) {}
+      uploadCard.classList.add('hidden');
+      loginCard.classList.remove('hidden');
+    });
+
+    uploadForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      uploadMsg.style.color = '#fff';
+      uploadMsg.textContent = 'Caricamento…';
+      try {
+        const fd = new FormData(uploadForm);
+        fd.set('course', document.getElementById('course').value);
+        fd.set('title', document.getElementById('title').value);
+        fd.set('date', document.getElementById('date').value);
+        fd.set('audio', document.getElementById('audio').files[0]);
+        const out = await postForm('/upload', fd);
+        uploadMsg.style.color = '#1db954';
+        uploadMsg.textContent = '✅ Caricato!';
+        uploadForm.reset();
+      } catch (err) {
+        uploadMsg.style.color = '#f66';
+        uploadMsg.textContent = 'Errore: ' + err.message;
+      }
+    });
+  </script>
+</body>
+</html>

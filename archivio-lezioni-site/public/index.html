@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Archivio Lezioni — EIF / LTBA / ASS</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo"><span class="dot"></span> Archivio Lezioni</div>
+      <a class="btn" href="/admin.html">Area Admin</a>
+    </div>
+    <div class="grid">
+      <a class="card" href="/course.html?course=eif">
+        <h3>Economia degli Intermediari Finanziari</h3>
+        <p>Lezioni, registrazioni e download</p>
+      </a>
+      <a class="card" href="/course.html?course=ltba">
+        <h3>Laboratorio di Tecnica Bancaria Assicurativa</h3>
+        <p>Lezioni, registrazioni e download</p>
+      </a>
+      <a class="card" href="/course.html?course=ass">
+        <h3>Modulo Aggiuntivo: Assicurazioni</h3>
+        <p>Lezioni, registrazioni e download</p>
+      </a>
+    </div>
+  </div>
+  <footer>© <span id="year"></span> Archivio Lezioni</footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
